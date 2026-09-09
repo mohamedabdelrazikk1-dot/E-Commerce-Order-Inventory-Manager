@@ -53,10 +53,7 @@ private List<Product> products=new ArrayList<>();
            System.out.println("There is no products in the store");
            return;
        }
-       for(Product product:products){
-           System.out.println(product);
-
-       }
+      products.forEach(System.out::println);
    }
    public void searchProduct(int productId){
        if(productsById.isEmpty()){
@@ -233,7 +230,7 @@ public void cancelOrder(int orderID){
        public void searchOrderID(int orderID){
            if(allCreatedOrders.isEmpty()){
                System.out.println("There is no orders in the store");
-
+return;
            }
            if(!allCreatedOrders.containsKey(orderID)){
                System.out.println("Order "+orderID+" does not exist");
@@ -296,7 +293,7 @@ public void cancelOrder(int orderID){
             return;
         }
         List<Order> sortedOrdered = allCreatedOrders.values().stream().sorted(Comparator.comparing(Order::getTotal)).
-                collect(Collectors.toList());
+                toList();
         sortedOrdered.forEach(System.out::println);
     }
 

@@ -8,6 +8,7 @@ public class CartItem {
         return "CartItem{" +
                 "product=" + product +
                 ", quantity=" + quantity +
+                ", subtotal" + calculateSubTotal() +
                 '}';
     }
 
@@ -25,6 +26,7 @@ public class CartItem {
     }
 
     public double calculateSubTotal(){
+
         return getProduct().getProductPrice()*quantity;
     }
 

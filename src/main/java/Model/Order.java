@@ -64,20 +64,20 @@ public class Order {
 
 
     public void addItem(CartItem cartItem) {
-
-        for (CartItem item : cartItems) {
-            if (item.getProduct().getProductId()
-                    == cartItem.getProduct().getProductId()) {
-                item.increaseQuantity(cartItem.getQuantity());
+        cartItems.forEach(cartItem1 -> {
+            if (cartItem1.getProduct().getProductId() == cartItem.getProduct().getProductId()) {
+                cartItem1.increaseQuantity(cartItem.getQuantity());
                 calculateTotal();
                 return;
             }
-        }
+        });
 
         cartItems.add(cartItem);
         calculateTotal();
     }
     public void removeItem( int productID ){
+
+
 
             if(cartItems.isEmpty()){
                 System.out.println("No items in this order");
@@ -101,16 +101,8 @@ public class Order {
         System.out.println("Order ID: " + orderID);
         System.out.println("Customer Name: " + customerName);
         System.out.println("Order Status: " + orderStatus);
-
         System.out.println("Items:");
-
-        for (CartItem cartItem : cartItems) {
-            System.out.println("Product: " + cartItem.getProduct().getProductName());
-            System.out.println("Quantity: " + cartItem.getQuantity());
-            System.out.println("Subtotal: " + cartItem.calculateSubTotal());
-            System.out.println("--------------------");
-        }
-
+        cartItems.forEach(System.out::println);
         System.out.println("Final Total: " + total);
     }
 
